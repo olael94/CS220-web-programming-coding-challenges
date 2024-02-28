@@ -9,5 +9,5 @@ const bookISBN = 9798369203415;
 const book = new Book(bookTitle, bookAuthor, bookISBN, bookPubYear);
 
 // print book
-console.log('Here is your book: \n', JSON.stringify(book, null, 2));
+console.log('Here is your book: \n', JSON.stringify(book, null, 2)); //JSON.stringify(book, null, 2)
 window.book = book;
