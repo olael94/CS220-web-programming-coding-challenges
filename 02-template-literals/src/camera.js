@@ -19,6 +19,10 @@ const cameraAge = (year) => getCurrentYear() - year;
 // It's a [format] camera with a [lens] lens using [filmtype] film.`
 export const cameraHTML = (myCamera) => {
   // Your code goes between the backticks in `cameraStory` below.
-  const cameraStory = `My camera is a...`;
+  const cameraStory = `My camera is a ${myCamera.brand} ${myCamera.model} made in ${
+    myCamera.year
+  } making it ${cameraAge(myCamera.year)} years old. It's a ${myCamera.format} format camera with a ${
+    myCamera.lens
+  } lens using ${myCamera.filmType} film.`;
   return cameraStory;
 };
