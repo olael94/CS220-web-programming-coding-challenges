@@ -8,7 +8,16 @@ const navContent = `
 
 export function createNavMenu() {
   // Create nav element
+  const mainNav = document.createElement('nav');
+  mainNav.classList.add('main-navigation');
+
   // Create ul element
+  const navList = document.createElement('ul');
+  navList.innerHTML = navContent;
+
   // Append ul to nav
+  mainNav.append(navList);
+
   // Return nav element
+  document.querySelector('.siteheader').append(mainNav);
 }
