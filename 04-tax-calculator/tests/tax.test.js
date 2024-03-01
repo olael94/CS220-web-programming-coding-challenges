@@ -16,7 +16,7 @@ test('GST should work', () => {
 });
 
 test('PST should work', () => {
-  const {  PST } = calculateTotal(prices);
+  const { PST } = calculateTotal(prices);
   expect(PST.toFixed(2)).toBeCloseTo((0.08 * totalBeforeTax).toFixed(2), 1); // accurate to .1 precision
 });
 
