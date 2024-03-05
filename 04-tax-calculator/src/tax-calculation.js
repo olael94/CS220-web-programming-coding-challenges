@@ -4,7 +4,13 @@ const taxPST = 8; //Provincial Sales Tax (like State Tax)
 export const calculateTotal = (prices) => {
   // TODO: calculate the totals
 
-  const totals = {};
+  const totals = {
+    beforeTax: 0,
+    GST: 0,
+    PST: 0,
+    sum: 0,
+  };
+
   // Use the reduce method to sum up all the prices in the prices array located in the test file
   totals.beforeTax = prices.reduce((a, b) => a + b, 0);
 
