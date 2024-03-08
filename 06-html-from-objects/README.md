@@ -1,3 +1,4 @@
+[![Open in Codespaces](https://classroom.github.com/assets/launch-codespace-7f7980b617ed060a017424585567c406b6ee15c891e84e1186181d67ecf80aa0.svg)](https://classroom.github.com/open-in-codespaces?assignment_repo_id=14226727)
 ## Create HTML from an array of objects
 
 You are given a constant `backpackObjectArray` containing an array of two objects and the function `createBackpackMarkup()` which returns the constant `content` containing a template literal with HTML output.
