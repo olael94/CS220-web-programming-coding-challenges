@@ -1,5 +1,5 @@
-const showExpectedResult = false;
-const showHints = false;
+//const showExpectedResult = false;
+//const showHints = false;
 
 // Set up the Backpack class
 class Backpack {
