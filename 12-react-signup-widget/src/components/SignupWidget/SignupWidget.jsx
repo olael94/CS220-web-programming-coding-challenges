@@ -5,6 +5,7 @@ import { useState } from 'react';
 const SignupWidget = ({ title, content, simulateNetworkRequestTime }) => {
   // State to manage the email input and messages
   const [email, setEmail] = useState('');
+  const [isValidEmail, setIsValidEmail] = useState(true);
   const [message, setMessage] = useState('');
   const [isSubscribed, setIsSubscribed] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -22,6 +23,17 @@ const SignupWidget = ({ title, content, simulateNetworkRequestTime }) => {
     }
   }
 
+  const validateEmail = (input) => {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(input);
+  };
+
+  const handleEmailChange = (e) => {
+    const input = e.target.value;
+    setEmail(input);
+    setIsValidEmail(validateEmail(input));
+  };
+
   return (
     <form data-testid={'signupWidget'} className={'signup-widget'} onSubmit={handleSubmit} autoComplete={'false'}>
       <h2 data-testid={'signupWidgetTitle'}>{title}</h2>
@@ -34,16 +46,25 @@ const SignupWidget = ({ title, content, simulateNetworkRequestTime }) => {
         <>
           <p data-testid={'signupWidgetContent'}>{content}</p>
           <div className={'input-row'}>
-            {/* TO-DO: add your code here for the email input field, with data-testid={'signupWidgetInput} 
-            
+            {/* TO-DO: add your code here for the email input field, with data-testid={'signupWidgetInput}
+
             Remember:
             - validate that the input type is an email address using the "type" attribute
             - make the input field required
-            - if the email is not valid, a message will be displayed, and submission will be prevented                        
+            - if the email is not valid, a message will be displayed, and submission will be prevented
             */}
-
+            <input
+              type="email"
+              data-testid={'signupWidgetInput'}
+              value={email}
+              onChange={handleEmailChange}
+              placeholder="Enter your email"
+              required
+              className={!isValidEmail ? 'invalid' : ''}
+              disabled={busy || isSubscribed}
+            />
             {/* TO-DO: add your code here for the submission button, with the data-testid={'signupWidgetButton}
-            
+
             Remember:
             - the button type should be "submit"
             - before the button is clicked the button text should say "Join"
@@ -51,6 +72,11 @@ const SignupWidget = ({ title, content, simulateNetworkRequestTime }) => {
             - after the form is submitted, the join button is no longer visible
             - after the form is submitted, the page will say "Thanks for subscribing"
             */}
+            {!isSubscribed && (
+              <button type="submit" data-testid={'signupWidgetButton'} disabled={busy || isSubscribed}>
+                {busy ? 'Joining...' : 'Join'}
+              </button>
+            )}
           </div>
         </>
       )}
@@ -58,8 +84,14 @@ const SignupWidget = ({ title, content, simulateNetworkRequestTime }) => {
   );
 };
 
-SignupWidget.propTypes = {};
+SignupWidget.propTypes = {
+  title: PropTypes.string.isRequired,
+  content: PropTypes.string.isRequired,
+  simulateNetworkRequestTime: PropTypes.number,
+};
 
-SignupWidget.defaultProps = {};
+SignupWidget.defaultProps = {
+  simulateNetworkRequestTime: 2000,
+};
 
 export default SignupWidget;
