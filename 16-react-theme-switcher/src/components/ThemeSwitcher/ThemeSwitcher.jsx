@@ -1,44 +1,50 @@
 import { useEffect, useMemo, useState } from 'react';
 import './ThemeSwitcher.css';
+import PropTypes from 'prop-types';
 
-const ThemeSwitcher = (/* complete me */) => {
+const ThemeSwitcher = ({ darkClassName }) => {
   // Check the user's preferred color scheme
   const prefersDarkMode = useMemo(() => {
-    /* complete me */
-    return false; // FIXME: look into the `prefers-color-scheme: dark` media query
+    // Use window.matchMedia to check if the user prefers dark mode
+    return window.matchMedia('(prefers-color-scheme: dark)').matches;
   }, []);
 
   // State to hold the selected theme
   const [isDarkMode, setIsDarkMode] = useState(prefersDarkMode);
 
+  // Apply the selected theme by adding/removing a class to the body element
+  const applyTheme = () => {
+    document.body.classList.toggle(darkClassName, isDarkMode);
+  };
+
   // Apply the selected theme (dark or light) when the component mounts
   useEffect(() => {
-    /* complete me */
-  });
+    applyTheme();
+  }, [isDarkMode]);
 
   // Toggle between dark and light mode
   const toggleTheme = () => {
-    /* complete me */
+    setIsDarkMode(!isDarkMode); // Toggle the isDarkMode state
+    applyTheme(); // Call the applyTheme function to apply the theme
   };
 
-  // Apply the selected theme by adding/removing a class to the body element
-  const applyTheme = () => {
-    /* complete me */
-  };
-
+  //Render the ThemeSwitcher Component
   return (
     <div>
-      <button data-testid="themeSwitcherButton">{/* complete me */}</button>
+      <button data-testid="themeSwitcherButton" onClick={toggleTheme}>
+        {isDarkMode ? 'To Light Mode' : 'To Dark Mode'}
+        {/* Display different text based on the current theme */}
+      </button>
     </div>
   );
 };
 
 ThemeSwitcher.propTypes = {
-  /* complete me */
+  darkClassName: PropTypes.string,
 };
 
 ThemeSwitcher.defaultProps = {
-  /* complete me */
+  darkClassName: 'dark',
 };
 
 export default ThemeSwitcher;
