@@ -1,0 +1,24 @@
+:root {
+  /* Light mode */
+  --light-bg: #f7f7f7;
+
+  /* Dark mode */
+  --dark-bg: #333;
+}
+
+body {
+  background-color: var(--light-bg);
+}
+
+body.dark {
+  background-color: var(--dark-bg);
+}
+
+/** reset button's default appearance */
+button {
+  border: none;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+  outline: inherit;
+}
