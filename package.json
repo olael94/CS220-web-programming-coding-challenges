@@ -1,0 +1,24 @@
+{
+  "name": "cs220-coding-challenges",
+  "private": true,
+  "workspaces": [
+    "01-javascript-objects",
+    "02-template-literals",
+    "03-dom-manipulation",
+    "04-tax-calculator",
+    "05-array-methods",
+    "06-html-from-objects",
+    "07-event-listeners",
+    "08-react-button",
+    "09-react-navbar",
+    "10-react-dropdown",
+    "11-react-article-card",
+    "12-react-signup-widget",
+    "13-react-work-widget",
+    "14-react-skills-widget",
+    "15-react-footer",
+    "16-react-theme-switcher",
+    "17-react-project-card",
+    "18-react-uses-section"
+  ]
+}
