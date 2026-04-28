@@ -1,0 +1,12 @@
+.articles {
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  row-gap: 32px;
+}
+
+/* reset a tag*/
+a {
+  text-decoration: none;
+  color: inherit;
+}
