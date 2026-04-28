@@ -26,18 +26,16 @@ Covers JavaScript fundamentals (CC 01–07) and React component development (CC 
 
 ## Getting started
 
-Install all challenges at once from the root:
-
-```bash
-npm install
-```
-
-Then `cd` into whichever challenge you want and run it:
+Each challenge is self-contained. To run any of them, `cd` into the folder,
+install its dependencies, and start the dev server:
 
 ```bash
 cd 08-react-button
+npm install
 npm run dev
 ```
+
+Then open your browser at the URL shown in the terminal (usually `http://localhost:5173`).
 
 To run tests for a challenge:
 
@@ -46,6 +44,10 @@ cd 08-react-button
 npm test          # unit tests
 npm run test:e2e  # end-to-end tests (React challenges only)
 ```
+
+## Project structure
+
+Each folder contains its own `src/`, `package.json`, `vite.config.js`, and `tests/` — fully self-contained, no root-level install needed.
 
 ## Tech Stack
 

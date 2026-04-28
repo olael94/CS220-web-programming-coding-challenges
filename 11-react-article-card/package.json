@@ -1,5 +1,5 @@
 {
-  "name": "codespaces-react",
+  "name": "11-react-article-card",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -43,7 +43,7 @@
     "vite": "^5.0.12",
     "vitest": "^1.1.3"
   },
-    "optionalDependencies": {
+  "optionalDependencies": {
     "@rollup/rollup-linux-x64-gnu": "4.9.5"
   }
 }

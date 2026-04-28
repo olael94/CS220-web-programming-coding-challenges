@@ -1,5 +1,5 @@
 {
-  "name": "codespaces-react",
+  "name": "09-react-navbar",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -45,5 +45,5 @@
   },
   "optionalDependencies": {
     "@rollup/rollup-linux-x64-gnu": "4.9.5"
-  }  
+  }
 }
